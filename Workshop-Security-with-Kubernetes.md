@@ -32,3 +32,15 @@ spec:
       - name: nginx
         image: nginx
 ```
+
+Deploy
+```
+$kubectl apply -f bad.yml
+```
+
+Check
+```
+$kubectl get pod
+$kubectl get deployment
+$kubectl get replicaset
+```

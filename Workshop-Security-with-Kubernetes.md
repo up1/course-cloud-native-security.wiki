@@ -12,6 +12,11 @@
 * Secret Management
 
 ## 2. Deploy vulnerable workload !!
+* Running as root
+* No resource limit
+* No NetworkPolicy
+* No securityContext
+
 File `bad.yml`
 ```
 apiVersion: apps/v1

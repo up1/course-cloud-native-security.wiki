@@ -3,6 +3,7 @@
 * [kubectl](https://kubernetes.io/docs/tasks/tools/)
 * Docker
 * [Helm](https://helm.sh/docs/intro/install/)
+* [jq](https://jqlang.org/)
 
 ## 1. Kubernetes Security Fundamentals
 * Authentication and Authorization

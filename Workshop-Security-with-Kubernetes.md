@@ -3,3 +3,32 @@
 * [kubectl](https://kubernetes.io/docs/tasks/tools/)
 * Docker
 * [Helm](https://helm.sh/docs/intro/install/)
+
+## 1. Kubernetes Security Fundamentals
+* Authentication and Authorization
+* Admission Control
+* Pod Security
+* Network Security
+* Secret Management
+
+## 2. Deploy vulnerable workload !!
+File `bad.yml`
+```
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: nginx
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: nginx
+  template:
+    metadata:
+      labels:
+        app: nginx
+    spec:
+      containers:
+      - name: nginx
+        image: nginx
+```

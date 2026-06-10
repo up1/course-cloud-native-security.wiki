@@ -46,6 +46,8 @@ $kubectl apply -f bad.yml
 Check
 ```
 $kubectl get pod
+$kubectl describe pod
+
 $kubectl get deployment
 $kubectl get replicaset
 ```

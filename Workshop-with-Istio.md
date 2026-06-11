@@ -50,6 +50,28 @@ $kubectl apply -n demo -f https://raw.githubusercontent.com/istio/istio/master/s
 
 List of pod and service
 ```
-$kubectl get pods -n demo
 $kubectl get service -n demo
+$kubectl get pods -n demo
+NAME                       READY   STATUS    RESTARTS   AGE
+httpbin-5695765667-47558   2/2     Running   0          2m24s
+sleep-7bf44b8df8-wwt75     2/2     Running   0          116s
+
+```
+
+Create new pod=curl
+```
+$kubectl run curl \
+  -n demo \
+  --image=curlimages/curl \
+  --restart=Never \
+  --command -- sleep 1d
+```
+
+List of all pod
+```
+$kubectl get pods -n demo
+NAME                       READY   STATUS    RESTARTS   AGE
+curl                       2/2     Running   0          20s
+httpbin-5695765667-47558   2/2     Running   0          2m25s
+sleep-7bf44b8df8-wwt75     2/2     Running   0          117s
 ```

@@ -106,3 +106,25 @@ $kubectl get peerauthentication -n demo
 NAME        MODE     AGE
 demo-mtls   STRICT   6s
 ```
+
+Test all again !!
+* must pass all
+
+## 8. Create Default Deny Policy
+* Deny all requests to `httpbin`
+
+```
+$cat <<EOF | kubectl apply -n demo -f -
+apiVersion: security.istio.io/v1
+kind: AuthorizationPolicy
+metadata:
+  name: httpbin-deny-all
+spec:
+  selector:
+    matchLabels:
+      app: httpbin
+EOF
+```
+
+Test all again
+* should got 403 !!

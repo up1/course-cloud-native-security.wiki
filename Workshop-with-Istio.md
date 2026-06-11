@@ -75,3 +75,14 @@ curl                       2/2     Running   0          20s
 httpbin-5695765667-47558   2/2     Running   0          2m25s
 sleep-7bf44b8df8-wwt75     2/2     Running   0          117s
 ```
+
+## 6. Test Traffic Before Policy
+
+From `sleep` to `httpbin`
+```
+$kubectl exec -n demo deploy/sleep -c sleep -- curl -s -o /dev/null -w "%{http_code}\n" http://httpbin:8000/get
+```
+From `curl` to `httpbin`
+```
+$kubectl exec -n demo curl -- curl -s -o /dev/null -w "%{http_code}\n" http://httpbin:8000/get
+```

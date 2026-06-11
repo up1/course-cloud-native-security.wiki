@@ -86,3 +86,23 @@ From `curl` to `httpbin`
 ```
 $kubectl exec -n demo curl -- curl -s -o /dev/null -w "%{http_code}\n" http://httpbin:8000/get
 ```
+
+## 7. Enable STRICT mTLS
+```
+$cat <<EOF | kubectl apply -n demo -f -
+apiVersion: security.istio.io/v1
+kind: PeerAuthentication
+metadata:
+  name: demo-mtls
+spec:
+  mtls:
+    mode: STRICT
+EOF
+```
+
+Check
+```
+$kubectl get peerauthentication -n demo
+NAME        MODE     AGE
+demo-mtls   STRICT   6s
+```

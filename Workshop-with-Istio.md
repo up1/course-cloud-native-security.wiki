@@ -128,3 +128,45 @@ EOF
 
 Test all again
 * should got 403 !!
+
+## 9. Allow Only sleep ServiceAccount
+```
+$kubectl get deploy sleep -n demo -o jsonpath='{.spec.template.spec.serviceAccountName}'
+```
+
+Create policy
+```
+$cat <<EOF | kubectl apply -n demo -f -
+apiVersion: security.istio.io/v1
+kind: AuthorizationPolicy
+metadata:
+  name: httpbin-allow-sleep
+spec:
+  selector:
+    matchLabels:
+      app: httpbin
+  action: ALLOW
+  rules:
+  - from:
+    - source:
+        principals:
+        - cluster.local/ns/demo/sa/sleep
+EOF
+```
+
+Delete deny all policy
+```
+$kubectl delete authorizationpolicy httpbin-deny-all -n demo
+```
+
+Test again = 200
+```
+$kubectl exec -n demo deploy/sleep -c sleep -- \
+  curl -s -o /dev/null -w "%{http_code}\n" http://httpbin:8000/get
+```
+
+Test again from `curl` = 403
+```
+$kubectl exec -n demo curl -- \
+  curl -s -o /dev/null -w "%{http_code}\n" http://httpbin:8000/get
+```

@@ -1,4 +1,6 @@
 # Workshop with [Istio](https://istio.io/latest/docs/setup/getting-started/)
+* Network policy
+* Canary release/deployment -> TODO
 
 
 ## 1. Start cluster with miniKube
